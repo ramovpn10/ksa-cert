@@ -1,0 +1,216 @@
+/**
+ * Application Constants
+ */
+
+export const CERTIFICATE_TYPES = {
+  health_inspection: {
+    id: "health_inspection",
+    label: "فحص صحي",
+    description: "شهادة الفحص الصحي",
+  },
+  food_safety: {
+    id: "food_safety",
+    label: "سلامة غذائية",
+    description: "شهادة سلامة الغذاء",
+  },
+  occupational_health: {
+    id: "occupational_health",
+    label: "صحة مهنية",
+    description: "شهادة الصحة المهنية",
+  },
+  disease_control: {
+    id: "disease_control",
+    label: "مكافحة الأمراض",
+    description: "شهادة مكافحة الأمراض",
+  },
+} as const;
+
+export const CERTIFICATE_STATUS = {
+  active: {
+    id: "active",
+    label: "نشطة",
+    color: "bg-green-100 text-green-800",
+  },
+  expired: {
+    id: "expired",
+    label: "منتهية",
+    color: "bg-red-100 text-red-800",
+  },
+  inactive: {
+    id: "inactive",
+    label: "غير نشطة",
+    color: "bg-gray-100 text-gray-800",
+  },
+} as const;
+
+export const GENDERS = {
+  male: {
+    id: "male",
+    label: "ذكر",
+  },
+  female: {
+    id: "female",
+    label: "أنثى",
+  },
+} as const;
+
+export const NATIONALITIES = [
+  "السعودية",
+  "مصر",
+  "الإمارات",
+  "الكويت",
+  "قطر",
+  "البحرين",
+  "عمان",
+  "الأردن",
+  "لبنان",
+  "سوريا",
+  "فلسطين",
+  "العراق",
+  "اليمن",
+  "السودان",
+  "ليبيا",
+  "تونس",
+  "الجزائر",
+  "المغرب",
+  "موريتانيا",
+  "جيبوتي",
+  "الصومال",
+  "باكستان",
+  "بنجلاديش",
+  "الهند",
+  "إندونيسيا",
+  "ماليزيا",
+  "تايلاند",
+  "الفلبين",
+  "فيتنام",
+  "كمبوديا",
+  "لاوس",
+  "ميانمار",
+  "سريلانكا",
+  "نيبال",
+  "أفغانستان",
+  "إيران",
+  "تركيا",
+  "أوزبكستان",
+  "تركمانستان",
+  "قيرغيزستان",
+  "كازاخستان",
+  "روسيا",
+  "بريطانيا",
+  "فرنسا",
+  "ألمانيا",
+  "إيطاليا",
+  "إسبانيا",
+  "البرتغال",
+  "هولندا",
+  "بلجيكا",
+  "سويسرا",
+  "النمسا",
+  "بولندا",
+  "التشيك",
+  "السويد",
+  "النرويج",
+  "الدنمارك",
+  "فنلندا",
+  "اليونان",
+  "أمريكا",
+  "كندا",
+  "المكسيك",
+  "البرازيل",
+  "الأرجنتين",
+  "تشيلي",
+  "كولومبيا",
+  "بيرو",
+  "فنزويلا",
+  "أستراليا",
+  "نيوزيلندا",
+  "اليابان",
+  "كوريا الجنوبية",
+  "الصين",
+  "تايوان",
+  "هونج كونج",
+  "سنغافورة",
+  "جنوب أفريقيا",
+  "كينيا",
+  "نيجيريا",
+  "إثيوبيا",
+  "غانا",
+  "أخرى",
+] as const;
+
+export const PROFESSIONS = [
+  "طبيب",
+  "ممرضة",
+  "فني صحي",
+  "مسؤول صحة عامة",
+  "مفتش صحي",
+  "عامل غذائي",
+  "طاهي",
+  "عامل تنظيف",
+  "عامل تعبئة وتغليف",
+  "عامل تحميل وتنزيل",
+  "عامل منزلي",
+  "سائق",
+  "حارس أمن",
+  "موظف إداري",
+  "مدير",
+  "مهندس",
+  "فني",
+  "عامل بناء",
+  "حرفي",
+  "تاجر",
+  "بائع",
+  "موظف بيع",
+  "موظف خدمة عملاء",
+  "موظف استقبال",
+  "سكرتيرة",
+  "محاسب",
+  "معلم",
+  "مدرب",
+  "استشاري",
+  "خبير",
+  "أخرى",
+] as const;
+
+export const PAGINATION = {
+  DEFAULT_PAGE_SIZE: 20,
+  PAGE_SIZES: [10, 20, 50, 100],
+} as const;
+
+export const UPLOAD = {
+  MAX_FILE_SIZE: 5 * 1024 * 1024, // 5MB
+  ALLOWED_TYPES: ["image/jpeg", "image/png", "image/webp"],
+  ALLOWED_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
+} as const;
+
+export const VALIDATION = {
+  ID_NUMBER_PATTERN: /^\d{10}$/,
+  PHONE_PATTERN: /^(\+966|0)[0-9]{9}$/,
+  EMAIL_PATTERN: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  CERTIFICATE_NUMBER_PATTERN: /^[0-9]{12}$/,
+} as const;
+
+export const MESSAGES = {
+  SUCCESS: {
+    CERTIFICATE_CREATED: "تم إنشاء الشهادة بنجاح",
+    CERTIFICATE_UPDATED: "تم تحديث الشهادة بنجاح",
+    CERTIFICATE_DELETED: "تم حذف الشهادة بنجاح",
+    AMANAH_CREATED: "تم إنشاء الأمانة بنجاح",
+    AMANAH_UPDATED: "تم تحديث الأمانة بنجاح",
+    AMANAH_DELETED: "تم حذف الأمانة بنجاح",
+    MUNICIPALITY_CREATED: "تم إنشاء البلدية بنجاح",
+    MUNICIPALITY_UPDATED: "تم تحديث البلدية بنجاح",
+    MUNICIPALITY_DELETED: "تم حذف البلدية بنجاح",
+  },
+  ERROR: {
+    CERTIFICATE_NOT_FOUND: "الشهادة غير موجودة",
+    AMANAH_NOT_FOUND: "الأمانة غير موجودة",
+    MUNICIPALITY_NOT_FOUND: "البلدية غير موجودة",
+    INVALID_INPUT: "البيانات المدخلة غير صحيحة",
+    FILE_TOO_LARGE: "حجم الملف كبير جداً",
+    INVALID_FILE_TYPE: "نوع الملف غير مدعوم",
+    UNAUTHORIZED: "غير مصرح لك بهذا الإجراء",
+    INTERNAL_ERROR: "حدث خطأ في الخادم",
+  },
+} as const;

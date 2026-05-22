@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.6%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.6%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 84.2% 60.2%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 84.2% 60.2%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 3.6%;
+    --foreground: 0 0% 98.2%;
+    --card: 0 0% 8.5%;
+    --card-foreground: 0 0% 98.2%;
+    --popover: 0 0% 8.5%;
+    --popover-foreground: 0 0% 98.2%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 84.2% 60.2%;
+    --accent-foreground: 0 0% 8.5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 8.5%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 84.2% 60.2%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+    font-family: "Noto Kufi Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Ensure LTR content (like numbers, English) displays correctly within RTL context */
+  input,
+  textarea,
+  select {
+    direction: inherit;
+  }
+
+  /* Fix for form inputs and other elements */
+  [dir="ltr"] {
+    direction: ltr;
+  }
+
+  [dir="rtl"] {
+    direction: rtl;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto max-w-7xl px-4;
+  }
+
+  .flex {
+    @apply flex min-h-0 min-w-0;
+  }
+
+  button {
+    @apply transition-colors;
+  }
+
+  button[variant="outline"] {
+    @apply border border-input bg-transparent hover:bg-accent hover:text-accent-foreground;
+  }
+}
+
+/* RTL-specific adjustments */
+@layer utilities {
+  /* Flexbox utilities for RTL */
+  .flex-row-reverse {
+    @apply flex flex-row-reverse;
+  }
+
+  /* Margin utilities for RTL */
+  .me-auto {
+    margin-inline-end: auto;
+  }
+
+  .ms-auto {
+    margin-inline-start: auto;
+  }
+
+  /* Padding utilities for RTL */
+  .pe-4 {
+    padding-inline-end: 1rem;
+  }
+
+  .ps-4 {
+    padding-inline-start: 1rem;
+  }
+
+  /* Text alignment for RTL */
+  .text-end {
+    text-align: end;
+  }
+
+  .text-start {
+    text-align: start;
+  }
+
+  /* Animation utilities */
+  @keyframes slideInFromRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slideInFromRight 0.3s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInFromLeft 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+/* Typography for Arabic */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-2xl;
+  }
+
+  h4 {
+    @apply text-xl;
+  }
+
+  h5 {
+    @apply text-lg;
+  }
+
+  h6 {
+    @apply text-base;
+  }
+
+  p {
+    @apply leading-7;
+  }
+
+  a {
+    @apply text-accent hover:underline;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-foreground;
+}
